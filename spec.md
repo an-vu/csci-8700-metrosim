@@ -1,8 +1,8 @@
 # Description
 
-MetroSim is an urban growth simulation system that uses OpenStreetMap geographic data to build a starting 3D city. Users select a city or region, configure a year range and population growth setting, generate a possible future growth scenario, and explore changes through an interactive 3D view and timeline. MetroSim distinguishes existing map features from simulated development. Its results are possible scenarios, not guaranteed predictions or official city plans.
+MetroSim lets students, researchers, urban planning enthusiasts, and city planners select a geographic area, import available OpenStreetMap (OSM) data, and explore a 3D starting city. Users configure a baseline-to-future year range and a population growth assumption to generate one possible development scenario. A timeline and comparison view show changes over time while distinguishing imported features from simulated additions. The baseline represents the available map dataset, not a verified historical snapshot. Guaranteed predictions, official planning approval, live traffic forecasting, reconstruction of past cities from today's map, and citywide simulations without practical area limits are outside the scope.
 
-*Draft status: The available Project 1 notes contain 15 functional requirements. The final SRS summary refers to 17 requirements and 6 original BDD scenarios, which are not available in full. The acceptance criteria below are proposed replacements for review, not transcriptions. Reconcile the draft with the final SRS and object model before submission.*
+Source: MetroSim Software Requirements Specification, Project 1, October 11, 2026, sections 1–10.
 
 # Goals
 
@@ -15,126 +15,227 @@ MetroSim is an urban growth simulation system that uses OpenStreetMap geographic
 
 ## Actors
 
-- Student: explores a real city's starting layout and learns about possible growth.
-- Researcher: configures time ranges and growth assumptions to study possible scenarios.
-- Urban Planning Enthusiast: explores the 3D city and changes over time.
-- City Planner: compares starting and future layouts and distinguishes existing and simulated development.
-- OpenStreetMap: external geographic data source used by MetroSim.
+- Student: explores the starting layout and learns how cities work.
+- Researcher: tests growth assumptions and studies possible scenarios.
+- Urban Planning Enthusiast: explores changes over time.
+- City Planner: compares possible outcomes and distinguishes simulated development.
+- OpenStreetMap: external provider of geographic data.
+
+User roles describe intended users, not separate logins or permission levels.
 
 ## Objects
 
-- City or Region: selected geographic area for the simulation.
-- Geographic Boundary: defines the extent of the selected area.
-- Node: map point with geographic coordinates.
-- Way: connected nodes representing a line or area.
-- Relation: grouping of related map elements.
-- Tag: descriptive metadata for a map element.
-- Building: building footprint and available height information; missing height is represented by an estimated display height.
-- Road: geographic road feature.
-- Land Area: geographic area with available land-use information.
-- Starting City: 3D representation of the available geographic data.
-- Growth Settings: starting year, ending year, and population growth setting.
-- Simulation Scenario: possible future changes generated from the starting city and growth settings.
-- Simulated Building: building added by the simulation and distinguished from existing map features.
-- Simulation Year: a year within the scenario used to explore changes over time.
+The following class names and relationships follow the Project 1 object model (section 7).
 
-The object list condenses the documented Subject Facet and user stories. Exact ontology class names must be verified against the original object model.
+- **City:** geographic area selected by the user; has a MapDataset.
+- **MapDataset:** imported features for the selected area; contains GeographicFeatures and provides the baseline.
+- **GeographicFeature:** parent class for ExistingBuilding, SimulatedBuilding, Road, and LandArea.
+- **ExistingBuilding:** building present in imported OSM data; its height may be estimated.
+- **SimulatedBuilding:** new building appearing in a generated year, separate from existing buildings.
+- **Road:** geographic road feature.
+- **LandArea:** geographic land area.
+- **SimulationScenario:** possible future for a selected City; has SimulationSettings and ScenarioYears.
+- **SimulationSettings:** starting year, ending year, and population growth assumption for one scenario.
+- **ScenarioYear:** year within a scenario that shows simulated buildings at that point in time.
+
+OSM nodes, ways, relations, and tags represent source map features. A baseline is the imported city condition used to start a simulation. A snapshot represents the simulated city features shown for a particular year.
 
 # Functional Requirements
 
-- **FR-001 [G1]:** As a Student, I want to select a city or region so that I can explore a real place in MetroSim.
-- **FR-002 [G1]:** As a Student, I want to view a 3D model of the selected city so that I can understand its starting layout.
-- **FR-003 [G2]:** As a Researcher, I want to choose a starting year and ending year so that I can study a specific period of possible growth.
-- **FR-004 [G2]:** As a Researcher, I want to adjust the population growth setting so that I can try different growth assumptions.
-- **FR-005 [G2]:** As a Researcher, I want to run a simulation using my chosen settings so that I can generate a possible city growth scenario.
-- **FR-006 [G3]:** As an Urban Planning Enthusiast, I want to zoom, rotate, and move around the 3D city so that I can explore different parts of the city.
-- **FR-007 [G3]:** As an Urban Planning Enthusiast, I want to use a timeline to switch between simulation years so that I can see how the city changes over time.
-- **FR-008 [G3]:** As a City Planner, I want to compare the starting city with a selected future year so that I can see what changed in that scenario.
-- **FR-009 [G4]:** As a City Planner, I want to tell existing buildings apart from simulated buildings so that I do not mistake possible development for existing development.
-- **FR-010 [G4]:** As a Student, I want to see a notice that future results are only possible scenarios so that I do not confuse a simulation with a certain prediction.
-- **FR-011 [G1]:** The system shall process available roads, buildings, and land-use data from OpenStreetMap for the selected area. **Why:** This creates the real-world data needed for the starting city.
-- **FR-012 [G2]:** The system shall generate possible new buildings and density changes from the selected years and growth settings. **Why:** This produces the scenario requested by the user.
-- **FR-013 [G4]:** The system shall keep existing map features separate from features added by the simulation. **Why:** This lets MetroSim identify which buildings are real and which are simulated.
-- **FR-014 [G4]:** The system shall show OpenStreetMap attribution when displaying scenes built from its data. **Why:** This identifies the original data source.
-- **FR-015 [G1]:** If a building is missing a height value, the system shall use a default display height and keep it marked as estimated. **Why:** This allows the base city to be displayed while showing that some details are estimates.
+## User stories
+
+The identifiers below preserve the original Project 1 SRS numbering.
+
+- **US-01 [G1]:** As a Student, I want to select a city or region so that I can explore a real place in MetroSim.
+- **US-02 [G1]:** As a Student, I want to view a 3D model of the selected city so that I can understand its starting layout.
+- **US-03 [G2]:** As a Researcher, I want to choose a starting year and ending year so that I can study a specific period of possible growth.
+- **US-04 [G2]:** As a Researcher, I want to adjust the population growth setting so that I can try different growth assumptions.
+- **US-05 [G2]:** As a Researcher, I want to run a simulation using my chosen settings so that I can generate a possible city growth scenario.
+- **US-06 [G3]:** As an Urban Planning Enthusiast, I want to zoom, rotate, and move around the 3D city so that I can explore different parts of the city.
+- **US-07 [G3]:** As an Urban Planning Enthusiast, I want to use a timeline to switch between simulation years so that I can see how the city changes over time.
+- **US-08 [G3]:** As a City Planner, I want to compare the starting city with a selected future year so that I can see what changed in that scenario.
+- **US-09 [G4]:** As a City Planner, I want to tell existing buildings apart from simulated buildings so that I can avoid mistaking possible development for existing development.
+- **US-10 [G4]:** As a Student, I want to see a notice that future results are only possible scenarios so that I can avoid confusing a simulation with a certain prediction.
+
+## Internal system requirements
+
+- **FR-11 [G1]:** The system shall process available roads, buildings, and land-use data from OSM for the selected area.
+- **FR-12 [G2]:** The system shall generate possible new buildings and density changes from the selected years and growth settings.
+- **FR-13 [G4]:** The system shall keep existing map features separate from features added by the simulation.
+- **FR-14 [G4]:** The system shall display OpenStreetMap attribution when showing scenes based on its data.
+- **FR-15 [G1]:** When a building has no height value, the system shall apply a default display height and mark it as estimated.
+- **FR-16 [G1]:** If map import fails, the system shall report the problem and let the user retry or choose another city.
+- **FR-17 [G2]:** If a simulation fails, the system shall report the failure without showing partial results as a completed scenario and allow another attempt.
+
+## Domain and workflow rules
+
+These clarify the existing requirements using Project 1 sections 3.3, 6, 8, 9 and 10.
+
+- **Rule-01 (US-03, FR-12):** The starting year must match the available baseline year. The ending year must be in the future relative to that baseline. Earlier years must not be labeled historically accurate unless a separate historical dataset is provided.
+- **Rule-02 (US-05, FR-12):** A city must load successfully before scenario configuration, and a simulation can run only with valid years and settings.
+- **Rule-03 (FR-16, FR-17):** A failed import returns the user to Choose City; a failed simulation returns the user to Scenario Setup. Only a completed simulation opens the Results Explorer as a completed scenario.
+- **Rule-04 (US-07, US-08):** Changing years and comparing snapshots reuse the completed scenario without generating a new scenario or importing the city again.
+- **Rule-05 (US-05, US-01):** From Results Explorer, the user can return to Scenario Setup to change assumptions or to Choose City to select another city.
+- **Rule-06 (FR-14, FR-15):** Preserve estimated-value labels, acknowledge OpenStreetMap contributors, and follow applicable ODbL obligations and data service usage policies.
 
 # Acceptance Criteria
 
-The following draft Gherkin scenarios use the requirement IDs above. Valid inputs, supported year ranges, growth rate bounds, default building height, and simulation rules still require clarification before tests are implemented.
+The six original Project 1 BDD scenarios are retained in Gherkin format. Additional review scenarios below clarify the existing baseline and recovery rules; they do not expand the product scope.
 
-## AC-001: Select and view a starting city
+## BDD-01: Loading a city with incomplete map details
 
-**Requirements:** FR-001, FR-002, FR-011
-
-```gherkin
-Scenario: Load a selected city
-  Given a city or region with available OpenStreetMap roads, buildings, and land-use data
-  When the user selects that area
-  Then the system processes its available geographic features
-  And displays a 3D model of the selected starting city
-```
-
-## AC-002: Configure and run a growth scenario
-
-**Requirements:** FR-003, FR-004, FR-005, FR-012
+Requirements: US-01, US-02, FR-11, FR-15 / G1
 
 ```gherkin
-Scenario: Run a simulation using selected settings
-  Given a starting city has been loaded
-  When the user selects a valid starting year and ending year
-  And sets a valid population growth setting
-  And runs the simulation
-  Then the system generates a possible growth scenario using those settings
-  And the scenario represents possible new buildings and density changes
+Scenario: Loading a city with incomplete map details
+  Given the user selects a supported geographic area
+  And some buildings have no recorded height
+  When MetroSim imports the available map features
+  Then it shows the 3D starting city
+  And assigns default display heights only where needed
+  And marks those heights as estimated
 ```
 
-## AC-003: Explore the city and timeline
+## BDD-02: Running a future growth scenario
 
-**Requirements:** FR-006, FR-007
+Requirements: US-03, US-04, US-05, FR-12 / G2
 
 ```gherkin
-Scenario: Navigate a generated scenario
-  Given a growth scenario has been generated
-  When the user zooms, rotates, and moves around the 3D city
-  Then the view responds to those navigation actions
-  When the user selects another available simulation year on the timeline
-  Then the system displays the city for that year
+Scenario: Running a future growth scenario
+  Given a starting city is loaded
+  And the user chooses a future end year and growth assumption
+  When the user selects Run Simulation
+  Then the system generates yearly scenario results using those settings
+  And opens the Results Explorer
 ```
 
-## AC-004: Compare starting and future city layouts
+## BDD-03: Exploring city changes over time
 
-**Requirements:** FR-008
+Requirements: US-06, US-07 / G3
 
 ```gherkin
-Scenario: Compare a future year with the starting city
-  Given a generated scenario with a selectable future year
-  When the user selects that year for comparison
-  Then the system presents the starting city and selected future city for comparison
-  And the user can identify changes between them
+Scenario: Exploring city changes over time
+  Given a completed simulation is open in the 3D viewer
+  When the user moves the timeline or changes the camera view
+  Then the 3D scene shows the selected year
+  And keeps the navigation controls available
 ```
 
-## AC-005: Identify simulated results and source data
+## BDD-04: Comparing simulated versus existing features
 
-**Requirements:** FR-009, FR-010, FR-013, FR-014
+Requirements: US-08, US-09, FR-13 / G3, G4
 
 ```gherkin
-Scenario: Distinguish existing and simulated development
-  Given a scenario containing existing map features and simulated buildings
-  When the user views the scenario
-  Then existing map features remain separate from simulated features
-  And existing buildings are distinguishable from simulated buildings
-  And a notice explains that future results are possible scenarios
-  And the OpenStreetMap-based scene displays OpenStreetMap attribution
+Scenario: Comparing simulated versus existing features
+  Given a completed scenario contains existing and newly simulated buildings
+  When a city planner turns on comparison for a future year
+  Then MetroSim shows the chosen future year against the starting city
+  And visually labels which buildings are simulated
 ```
 
-## AC-006: Display buildings with missing height data
+## BDD-05: Showing limitations and data credit
 
-**Requirements:** FR-015
+Requirements: US-10, FR-14 / G4
 
 ```gherkin
-Scenario: Handle a missing building height
-  Given the selected area contains a building with no height value
-  When the system prepares the starting 3D city
-  Then the building is displayed using the default display height
-  And its height remains marked as estimated
+Scenario: Showing limitations and data credit
+  Given a user opens a MetroSim scene generated from OpenStreetMap data
+  When the scene is displayed
+  Then MetroSim shows OpenStreetMap attribution
+  And a notice that future changes are possible scenarios rather than guaranteed predictions
 ```
+
+## BDD-06: Recovering from a map or simulation error
+
+Requirements: FR-16, FR-17 / G1, G2
+
+```gherkin
+Scenario: Recovering from a map or simulation error
+  Given map data is unavailable or a scenario run cannot finish
+  When the operation fails
+  Then the system shows an error
+  And keeps the operation incomplete
+  And allows retrying or changing settings
+```
+
+## BDD-07: Reject an invalid time range (additional review scenario)
+
+Requirements: US-03, US-05, FR-12, Rule-01, Rule-02
+
+```gherkin
+Scenario Outline: Reject an invalid time range
+  Given a city has been loaded with a baseline year of 2026
+  When the user requests a simulation from <start> through <end>
+  Then the simulation does not start
+  And the user remains in Scenario Setup
+
+  Examples:
+    | start | end  |
+    | 2025  | 2046 |
+    | 2027  | 2046 |
+    | 2026  | 2025 |
+    | 2026  | 2026 |
+```
+
+## BDD-08: Recover from a failed map import (additional review scenario)
+
+Requirements: FR-16, Rule-03
+
+```gherkin
+Scenario: Recover from a failed map import
+  Given the user has selected a city
+  When map import fails
+  Then the system reports the error
+  And returns the user to Choose City
+  And allows retrying or selecting another city
+```
+
+## BDD-09: Recover from a failed simulation (additional review scenario)
+
+Requirements: FR-17, Rule-03
+
+```gherkin
+Scenario: Recover from a failed simulation
+  Given a valid scenario is running
+  When the simulation fails before completion
+  Then the system reports the failure
+  And does not present partial results as a completed scenario
+  And returns the user to Scenario Setup
+  And allows another attempt
+```
+
+## BDD-10: Reuse a completed scenario (additional review scenario)
+
+Requirements: US-07, US-08, Rule-04
+
+```gherkin
+Scenario: Reuse a completed scenario
+  Given a completed scenario with yearly snapshots is open in Results Explorer
+  When the user selects another available year or enables comparison
+  Then the system displays the corresponding snapshot or comparison
+  And does not reimport the map or rerun the simulation
+```
+
+## Traceability
+
+| Goal | Requirements | Acceptance criteria |
+| --- | --- | --- |
+| G1 | US-01, US-02, FR-11, FR-15, FR-16 | BDD-01, BDD-06, BDD-08 |
+| G2 | US-03, US-04, US-05, FR-12, FR-17 | BDD-02, BDD-06, BDD-07, BDD-09 |
+| G3 | US-06, US-07, US-08 | BDD-03, BDD-04, BDD-10 |
+| G4 | US-09, US-10, FR-13, FR-14 | BDD-04, BDD-05 |
+
+All 17 original requirements are linked to a goal and at least one acceptance scenario. This mapping establishes traceability, not proof of implementation or exhaustive test coverage.
+
+## Open implementation decisions
+
+The AI review identified the following decisions that the original SRS does not quantify. Resolve them before generating implementation-specific tests and code:
+
+- Supported geographic area limits and map data source, timeout, and cache policies.
+- Supported growth rate bounds, units, precision, and simulation horizon limits.
+- Numeric default building height and treatment of malformed height data.
+- Growth algorithm, building placement and density rules, and repeatability when randomness is controlled.
+- Handling invalid input, concurrent operations, and unavailable timeline years.
+- Visual labeling conventions and exact error messages.
+
+These are unresolved decisions rather than requirements invented during conversion.
