@@ -32,7 +32,7 @@ The full original Node test suite was rerun using Node v22.16.0: 20 tests, 0 pas
 - Skeleton to fill in: loadMap; dispatch (selectCity); mountUI (city selection, baseline summary and errors).
 - Depends on: none.
 - Done when: listed tests pass without regression; a browser can select a local fixture and show normalized baseline counts and estimated heights. The final 3D component of BDD-01 remains a visual acceptance gate in slice 3; real OSM datasets are a release gate.
-- Status: not started.
+- Status: implemented for local-m data; 3/3 assigned automated tests passed. PR #1 merged. Browser and 3D gates remain pending.
 
 ### Slice 2: Validated deterministic growth and run recovery
 
@@ -57,7 +57,7 @@ The full original Node test suite was rerun using Node v22.16.0: 20 tests, 0 pas
 - Skeleton to fill in: validateSettings; runScenario; dispatch (run, phase guards); mountUI (settings and completed snapshot summary).
 - Depends on: slice 1.
 - Done when: listed tests pass without regression; browser submits a valid scenario and shows yearly results; invalid settings and failed runs do not publish results.
-- Status: not started.
+- Status: implemented; 14/14 assigned automated tests passed. PR #2 merged. Browser and spatial edge-case gates remain pending.
 
 ### Slice 3: Timeline, comparison and 3D viewer
 
@@ -102,4 +102,14 @@ All ten BDD criterion IDs have exactly one primary slice. All twenty existing te
 - T03/T14/T15 use injected collaborators, so a separate browser smoke test is needed to demonstrate actual integration.
 - Mathematical demand is calculated using the specified formula; floating-point threshold behavior needs care. No test changes are permitted in this stage.
 
-Next action: Slice 1, make T01 BDD-01 import and estimated heights pass first.
+Initial next action: Slice 1, make T01 BDD-01 import and estimated heights pass first.
+
+Current next action: Slice 3, make T04 BDD-03/10 select year without reload or rerun pass first.
+
+## Implementation record
+
+- Slice 1 changed src/map-loader.js, src/workflow-controller.js, src/ui.js and index.html. Tests T01, T14 and T17 turned green; 3/20 total. The import accepts normalized local-m input; WGS84 projection is deferred because origin/transform details are unresolved. The UI summarizes baseline data, not 3D geometry.
+- Slice 2 changed src/simulation-engine.js, src/workflow-controller.js and src/ui.js. All 14 assigned tests turned green; 17/20 total. No regression. Exact test names/output are in implementation-test-output.txt. The controller uses its production loader and engine by default and accepts injected test collaborators. The UI submits settings and renders yearly counts, density and capacity notices.
+- The implementation uses a synthetic fixture visibly identified as not OpenStreetMap. No actual geographic source claim is made. A Node integration check ran actual modules through selection, invalid settings and valid simulation. The browser attempt was blocked before rendering; 3D viewer, timeline/comparison, real OSM imports and benchmark remain pending.
+- Review decisions: preserve all tests; exact decimal arithmetic for demand thresholds; deterministic lower-left grid anchor, x then y order; conservatively reject contact with land boundaries or existing footprints; road distance strictly less than 5 m excluded (exact 5 m permitted). These are proposed geometry conventions for owner review, not validated planning rules. Self-intersecting polygon and projection edge cases remain unverified. Controller default dependency wiring was moved from UI to controller to conform to the permitted dependency direction. No new business modules or runtime dependencies were introduced.
+- The first two slices meet their automated test gates, not all visual acceptance gates. Full product completion is explicitly outside the minimum assignment.
