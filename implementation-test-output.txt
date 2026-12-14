@@ -1,0 +1,59 @@
+# Implementation test results (actual Node v22.16.0 runs)
+
+Excerpts from npm test TAP output; timings and stack traces omitted.
+
+## Before implementation
+# tests 20
+# suites 0
+# pass 0
+# fail 20
+# cancelled 0
+# skipped 0
+# todo 0
+
+## Slice 1
+# tests 20
+# pass 3
+# fail 17
+# skipped 0
+
+Passing tests:
+ok 1 - T01 BDD-01 import and estimated heights
+ok 14 - T14 BDD-06/08 import failure then retry
+ok 17 - T17 extra NFR-04 outside area and control
+
+## Slice 2 / final rerun
+ok 1 - T01 BDD-01 import and estimated heights
+ok 2 - T02 BDD-02 yearly demand and density
+ok 3 - T03 BDD-02 publish only completed scenario
+not ok 4 - T04 BDD-03/10 select year without reload or rerun
+not ok 5 - T05 BDD-04/10 comparison reuses snapshot
+ok 6 - T06 BDD-07 / extra invalid settings and control
+ok 7 - T07 BDD-07 / extra invalid settings and control
+ok 8 - T08 BDD-07 / extra invalid settings and control
+ok 9 - T09 BDD-07 / extra invalid settings and control
+ok 10 - T10 BDD-07 / extra invalid settings and control
+ok 11 - T11 BDD-07 / extra invalid settings and control
+ok 12 - T12 BDD-07 / extra invalid settings and control
+ok 13 - T13 BDD-07 / extra invalid settings and control
+ok 14 - T14 BDD-06/08 import failure then retry
+ok 15 - T15 BDD-06/09 run failure then retry
+ok 16 - T16 extra NFR-03 deterministic results and stable IDs
+ok 17 - T17 extra NFR-04 outside area and control
+not ok 18 - T18 extra Rule-04 unavailable year and control
+ok 19 - T19 extra Rule-02 invalid state and control
+ok 20 - T20 extra concurrency busy and control
+# tests 20
+# suites 0
+# pass 17
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+
+## Integration smoke check (actual Node execution with real modules, no injected loader/engine)
+Integration: baseline loaded (20 buildings, 1 estimated height)
+Integration: invalid year rejected; no scenario published
+Integration: scenario published with yearly counts 20, 21, 22
+
+All JS syntax checks passed. Original test blob SHA remains 16a9d3cb5e7aa2d3503610f30e84abde31b54326. No original tests edited or skipped. All three final failures are assertion failures against the unimplemented timeline/comparison action. No previously passing test regressed. Browser smoke attempt was blocked at navigation (net::ERR_BLOCKED_BY_ADMINISTRATOR); npm registry lookup returned EAI_AGAIN. Actual browser rendering, Three.js, Vite startup and performance were not verified. This is a partial implementation using a synthetic local dataset, not a real OSM city.
