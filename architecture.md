@@ -32,7 +32,7 @@ The MapDataset carries city ID, baseline year, source attribution, local metric 
 1. The UI sends a supported city ID to the Workflow Controller.
 2. The controller enters Loading and calls Map Loader.
 3. Map Loader reads the local dataset, validates the metadata and bounds, converts geometries, preserves feature IDs and supplies estimated heights where necessary.
-4. On success, the controller stores the baseline and transitions to Scenario Setup; the UI passes baseline data to the 3D Viewer and displays attribution.
+4. On success, the controller stores the baseline and transitions to Scenario Setup; the UI passes baseline data to the 3D Viewer and displays attribution and the scenario disclaimer.
 5. On failure, the controller returns to Choose City, clears the failed baseline and reports the problem through the UI. The user can retry or select another city.
 
 ## 3.2 Configure and run a scenario (BDD-02, BDD-07, BDD-09)
@@ -119,7 +119,7 @@ Review against the acceptance criteria in spec.md. The following module assignme
 | NFR-06 | Simulation Engine, Workflow Controller, 3D Viewer, UI |
 | NFR-07 | Map Loader, Simulation Engine; dependency review |
 
-Review findings: all ten BDD criteria and all seven NFRs have module ownership; each of the five modules supports at least one criterion. No cache, database, service or queue was added solely for speculative scalability. Technology choices, dataset catalog, numerical defaults and model details are marked as preferences where the original spec does not dictate them. This is a design-level AI review in the same conversation, not independent external validation. Remaining issues are recorded below.
+Review findings: a consistency check found that BDD-05 applies to the baseline as well as future scenes, so NFR-05 and the baseline request flow were refined to require the disclaimer on both. All ten BDD criteria and all seven NFRs have module ownership; each of the five modules supports at least one criterion. No cache, database, service or queue was added solely for speculative scalability. Technology choices, dataset catalog, numerical defaults and model details are marked as preferences where the original spec does not dictate them. This is a design-level AI review in the same conversation, not independent external validation. Remaining issues are recorded below.
 
 # 8. Spec issues
 
