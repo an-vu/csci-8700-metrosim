@@ -1,0 +1,1 @@
+{"name":"csci-8700-metrosim","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test tests/*.test.js"},"dependencies":{"three":"^0.170.0"},"devDependencies":{"vite":"^6.0.0"}}
