@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MetroSim</title></head><body><main id="app">MetroSim: test-first skeleton</main><script type="module">
+import { mountUI } from './src/ui.js';
+try { mountUI(document.querySelector('#app'), []); } catch (error) { if (error.code !== 'not_implemented') throw error; document.querySelector('#app').textContent = 'MetroSim: UI not implemented yet.'; }
+</script></body></html>
