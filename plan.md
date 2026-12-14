@@ -71,7 +71,7 @@ The full original Node test suite was rerun using Node v22.16.0: 20 tests, 0 pas
 - Skeleton to fill in: dispatch (selectYear, compare, editSettings, changeCity); renderScene; navigate; mountUI (timeline, comparison and viewer).
 - Depends on: slices 1–2.
 - Done when: all listed tests pass without regression and browser checks T21–T23 pass; no map reimport or rerun occurs during exploration.
-- Status: not started.
+- Status: implemented for the basic synthetic classroom demo; all 3 assigned automated tests passed. Browser checks T21–T23 still pending.
 
 ### Slice 4: Disclosure and final visual validation
 
@@ -104,7 +104,7 @@ All ten BDD criterion IDs have exactly one primary slice. All twenty existing te
 
 Initial next action: Slice 1, make T01 BDD-01 import and estimated heights pass first.
 
-Current next action: Slice 3, make T04 BDD-03/10 select year without reload or rerun pass first.
+Current next action: verify basic Three.js rendering in a local browser. Full quality and real-map validation remain outside the classroom prototype.
 
 ## Implementation record
 
@@ -113,3 +113,8 @@ Current next action: Slice 3, make T04 BDD-03/10 select year without reload or r
 - The implementation uses a synthetic fixture visibly identified as not OpenStreetMap. No actual geographic source claim is made. A Node integration check ran actual modules through selection, invalid settings and valid simulation. The browser attempt was blocked before rendering; 3D viewer, timeline/comparison, real OSM imports and benchmark remain pending.
 - Review decisions: preserve all tests; exact decimal arithmetic for demand thresholds; deterministic lower-left grid anchor, x then y order; conservatively reject contact with land boundaries or existing footprints; road distance strictly less than 5 m excluded (exact 5 m permitted). These are proposed geometry conventions for owner review, not validated planning rules. Self-intersecting polygon and projection edge cases remain unverified. Controller default dependency wiring was moved from UI to controller to conform to the permitted dependency direction. No new business modules or runtime dependencies were introduced.
 - The first two slices meet their automated test gates, not all visual acceptance gates. Full product completion is explicitly outside the minimum assignment.
+
+
+## Optional Slice 3 prototype extension
+
+The academic submission is preserved on the academic-submission branch. This extension changes src/viewer.js, src/workflow-controller.js, src/ui.js and index.html. It uses the existing Three.js dependency and OrbitControls, simple rectangular buildings, roads, a year slider, text legend, and side-by-side comparison. A synthetic 400 m × 400 m demo with 20 buildings and a default 20-year horizon makes growth visible. No backend, real OSM import, paid API or new dependency was added. The original 20-test suite was executed with Node v22.16.0 against local copies whose Git blob hashes match the branch; 20 passed, 0 failed, 0 skipped. T04, T05 and T18 now pass and the test file is unchanged. This verifies workflow and simulation behavior, not actual WebGL rendering. Browser and performance validation remain pending; the original submission's historical test logs are unchanged. Start using npm install and npm run dev rather than the bare Python static server because the Three.js package uses Vite module resolution.

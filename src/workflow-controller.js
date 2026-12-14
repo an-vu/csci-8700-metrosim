@@ -17,5 +17,22 @@ export function dispatch(state, action, dependencies) {
     try {const settings=validateSettings(state.baseline,action.settings);const scenario=(dependencies.runScenario??runScenario)(state.baseline,settings);return accept(state,{phase:'results',scenario,selectedYear:state.baseline.baselineYear,comparison:false});}
     catch(e){return reject(recovery,e.code||'simulation_failed',e.message||'Simulation failed.');}
   }
-  throw Object.assign(new Error('Workflow action not implemented'),{code:'not_implemented'});
+  if(action?.type==='selectYear'||action?.type==='compare'){
+    if(state.phase!=='results'||!state.scenario)return reject(state,'invalid_state','Run a scenario first.');
+    if(action.type==='selectYear'){
+      if(!Number.isInteger(action.year)||!state.scenario.years.some(y=>y.year===action.year))return reject(state,'invalid_year','Choose an available simulation year.');
+      return accept(state,{selectedYear:action.year});
+    }
+    if(typeof action.enabled!=='boolean')return reject(state,'invalid_action','Comparison must be on or off.');
+    return accept(state,{comparison:action.enabled});
+  }
+  if(action?.type==='editSettings'){
+    if(state.phase!=='results')return reject(state,'invalid_state','Open a completed scenario first.');
+    return accept(state,{phase:'scenario_setup',scenario:null,selectedYear:null,comparison:false});
+  }
+  if(action?.type==='changeCity'){
+    if(!['scenario_setup','results'].includes(state.phase))return reject(state,'invalid_state','No loaded city to change.');
+    return accept(state,{phase:'choose_city',baseline:null,scenario:null,selectedYear:null,comparison:false});
+  }
+  return reject(state,'invalid_action','Unknown workflow action.');
 }

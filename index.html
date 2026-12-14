@@ -1,8 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MetroSim</title><style>body{font:16px system-ui,sans-serif;background:#f6f6f3;color:#202629;margin:0}main{max-width:860px;margin:48px auto;padding:24px}button,input{font:inherit;padding:8px 12px;margin:4px}p{line-height:1.5}h1{font-size:42px;letter-spacing:-.04em} [role=alert]{color:#9a2424}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #ccc;padding:8px}</style></head><body><main id="app">MetroSim</main><script type="module">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroSim</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f6f6f3;color:#202629;margin:0}
+main{max-width:1000px;margin:24px auto;padding:24px}h1{font-size:42px;letter-spacing:-.04em;margin:0}h2{font-size:22px}
+p{line-height:1.5;margin:10px 0}button,input{font:inherit}button{padding:8px 12px;margin:4px;border:1px solid #b8bfc3;border-radius:6px;background:white;cursor:pointer}
+input[type=number]{width:90px;padding:6px}form,.timeline{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+.timeline input[type=range]{width:min(290px,45vw);vertical-align:middle}.viewport{height:440px;width:100%;background:#e7ebef;border-radius:8px;overflow:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:2px}
+[role=alert]{color:#9a2424} @media(max-width:600px){main{padding:16px;margin:0}.viewport{height:340px}}
+</style>
+</head>
+<body><main id="app">MetroSim</main>
+<script type="module">
 import { mountUI } from './src/ui.js';
-// Synthetic development fixture. It is not an OSM extract or a real city.
+// Synthetic development fixture, not an OSM extract or a real city.
 const square=(x,y,w)=>[[x,y],[x+w,y],[x+w,y+w],[x,y+w],[x,y]];
-const readDataset=cityId=>({cityId,baselineYear:2026,attribution:'Synthetic demonstration data (not OpenStreetMap).',coordinateSystem:'local-m',bounds:[0,0,1000,1000],features:[...Array.from({length:20},(_,i)=>({id:'building-'+i,kind:'building',geometry:{type:'Polygon',coordinates:[square(20+i*20,20,10)]},...(i?{height:12}:{})})),{id:'land',kind:'land',landUse:'residential',geometry:{type:'Polygon',coordinates:[square(0,0,1000)]}},{id:'road',kind:'road',geometry:{type:'LineString',coordinates:[[0,500],[1000,500]]}}]});
+const readDataset=cityId=>({cityId,baselineYear:2026,attribution:'Synthetic demonstration data (not OpenStreetMap).',coordinateSystem:'local-m',bounds:[0,0,400,400],features:[
+  ...Array.from({length:20},(_,i)=>({id:'building-'+i,kind:'building',geometry:{type:'Polygon',coordinates:[square(100+(i%5)*40,100+Math.floor(i/5)*40,20)]},...(i?{height:14+(i%4)*5}:{})})),
+  {id:'land',kind:'land',landUse:'residential',geometry:{type:'Polygon',coordinates:[square(0,0,400)]}},
+  ...[80,160,240,320].flatMap((n,i)=>[{id:'road-h'+i,kind:'road',geometry:{type:'LineString',coordinates:[[0,n],[400,n]]}},{id:'road-v'+i,kind:'road',geometry:{type:'LineString',coordinates:[[n,0],[n,400]]}}])
+]});
 mountUI(document.querySelector('#app'),[{cityId:'demo',label:'Load synthetic demo city',readDataset}]);
 </script></body></html>
