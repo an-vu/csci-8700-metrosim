@@ -14,12 +14,12 @@ const initial = {phase:'choose_city',baseline:null,scenario:null,selectedYear:nu
 const setup = {...initial,phase:'scenario_setup',baseline};
 const results = {...setup,phase:'results',scenario,selectedYear:2026};
 const deps = {readDataset:()=>raw,loadMap:()=>baseline,runScenario:()=>scenario};
-function observe(fn) { try {return {ok:true,value:fn()};} catch(e) {if(e.code==='not_implemented'||e.code) return {ok:false,error:e.code}; throw e;} }
+function observe(fn) { try {return {ok:true,value:fn()};} catch(e) {if(e.code==='not_implemented'||e.code) return {ok:false,error:e.code,message:e.message}; throw e;} }
 function success(fn) {const r=observe(fn);assert.equal(r.ok,true,`expected success, got ${r.error}`);return r.value;}
-function rejection(fn,code) {const r=observe(fn);assert.equal(r.ok,false);assert.equal(r.error,code);assert.equal(r.value,undefined);}
+function rejection(fn,code) {const r=observe(fn);assert.equal(r.ok,false);assert.equal(r.error,code);assert.ok(typeof r.message==='string'&&r.message.trim().length>0);assert.equal(r.value,undefined);}
 function stateResult(state,action,dependencies=deps) {return success(()=>dispatch(state,action,dependencies));}
 function validSettings(overrides={}) {return {...settings,...overrides};}
-function checkRejected(state,action,code,dependencies=deps) {const old=structuredClone(state);const r=stateResult(state,action,dependencies);assert.equal(r.ok,false);assert.equal(r.error.code,code);assert.equal(r.state.scenario,state.scenario);assert.deepEqual(state,old);return r.state;}
+function checkRejected(state,action,code,dependencies=deps) {const old=structuredClone(state);const r=stateResult(state,action,dependencies);assert.equal(r.ok,false);assert.equal(r.error.code,code);assert.ok(typeof r.error.message==='string'&&r.error.message.trim().length>0);assert.equal(r.state.baseline,state.baseline);assert.equal(r.state.scenario,state.scenario);assert.deepEqual(state,old);return r.state;}
 
 test('T01 BDD-01 import and estimated heights',()=>{const b=success(()=>loadMap('demo',()=>raw));assert.equal(b.features.length,22);assert.equal(b.features[0].height,10);assert.equal(b.features[0].estimatedHeight,true);assert.equal(b.features[1].height,12);assert.equal(b.features[1].estimatedHeight,false);assert.equal(b.features[20].id,'land');assert.equal(b.features[21].id,'road');assert.equal(b.attribution,raw.attribution);});
 test('T02 BDD-02 yearly demand and density',()=>{const before=structuredClone(baseline);const s=success(()=>runScenario(baseline,settings));assert.deepEqual(s.years.map(y=>y.year),[2026,2027,2028]);assert.deepEqual(s.years.map(y=>y.buildingCount),[20,21,22]);assert.deepEqual(s.years.map(y=>y.density),[20,21,22]);assert.deepEqual(s.years.map(y=>y.simulatedBuildings.length),[0,1,2]);assert.deepEqual(baseline,before);});
