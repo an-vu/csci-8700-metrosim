@@ -1,6 +1,6 @@
 # MetroSim module contracts
 
-Source: spec.md (17 requirements, BDD-01–10, NFR-01–07) and architecture.md sections 2–4. This is a test-first skeleton: all exported application functions currently throw a coded Error with code not_implemented. No business logic is included. The browser application has no backend; its callable interfaces are ES module functions, not REST routes. The Vite development server only serves static application assets; HTTP 501 routes would contradict the architecture.
+Source: spec.md (17 requirements, BDD-01–10, NFR-01–07) and architecture.md sections 2–4. At the initial test-first stage, all exported application functions threw a coded Error with code not_implemented. Slices 1 and 2 now implement normalized local map import, scenario settings validation, deterministic growth, recovery and the corresponding UI flow. The original function signatures remain unchanged. The 3D viewer, timeline and comparison actions remain unimplemented; WGS84 projection is deferred. See plan.md for implementation status. The browser application has no backend; its callable interfaces are ES module functions, not REST routes. The Vite development server only serves static application assets; HTTP 501 routes would contradict the architecture.
 
 ## 1. Data types
 
@@ -61,4 +61,4 @@ npm run dev
 npm test
 ```
 
-Node 22 was used for the initial tests. npm test uses the built-in node:test framework, so it does not require installing Three.js or Vite. A static HTTP server can also serve the skeleton before these packages are installed: python3 -m http.server 8000. The skeleton has an HTML entry point that displays the not-implemented UI message. Vite dependency installation and browser rendering have not yet been verified.
+Node 22 was used for the initial tests. npm test uses the built-in node:test framework, so it does not require installing Three.js or Vite. A static HTTP server can also serve the skeleton before these packages are installed: python3 -m http.server 8000. The HTML entry point now demonstrates baseline import and simulation with an explicitly labeled synthetic dataset, without requiring rendering dependencies. The Three.js viewer remains a skeleton. Vite dependency installation and browser rendering have not yet been verified.
