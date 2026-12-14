@@ -1,0 +1,22 @@
+Z3 version: 4.13.3.0
+C01 initial example: expected sat
+sat
+C02 fresh identity: expected sat
+sat
+C03 imported identity accepted: expected unsat
+unsat
+C04 duplicate simulated identity accepted: expected unsat
+unsat
+C05 initial invariant counterexample: expected unsat
+unsat
+C06 invariant preservation counterexample: expected unsat
+unsat
+C07 baseline mutation counterexample: expected unsat
+unsat
+C08 rejected operation mutation counterexample: expected unsat
+unsat
+C09 unguarded addition counterexample: expected sat
+sat
+((e #x8)
+ (s #x6)
+ (id #x8))
