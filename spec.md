@@ -227,15 +227,18 @@ Scenario: Reuse a completed scenario
 
 All 17 original requirements are linked to a goal and at least one acceptance scenario. This mapping establishes traceability, not proof of implementation or exhaustive test coverage.
 
-## Open implementation decisions
+# Nonfunctional Requirements
 
-The AI review identified the following decisions that the original SRS does not quantify. Resolve them before generating implementation-specific tests and code:
+The following prioritized quality requirements were added in Project 2. Numerical values are proposed prototype targets, not measurements or original Project 1 requirements.
 
-- Supported geographic area limits and map data source, timeout, and cache policies.
-- Supported growth rate bounds, units, precision, and simulation horizon limits.
-- Numeric default building height and treatment of malformed height data.
-- Growth algorithm, building placement and density rules, and repeatability when randomness is controlled.
-- Handling invalid input, concurrent operations, and unavailable timeline years.
-- Visual labeling conventions and exact error messages.
+| Priority / ID | Quality attribute | Requirement and verification | Rationale / traceability |
+| --- | --- | --- | --- |
+| 1 / NFR-01 | Data integrity and transparency | In every tested snapshot, 100% of imported feature identities and provenance flags remain unchanged; each simulated building has a distinct identity; estimated heights stay flagged. Verify against the original dataset after a run and across years. | FR-13, FR-15, US-09, BDD-01, BDD-04, G4 |
+| 2 / NFR-02 | Reliability and recoverability | For every injected import or simulation failure in the test suite, report an error, return to the appropriate recovery screen, and publish no incomplete result as complete. A subsequent valid retry must succeed when the fault is removed. | FR-16, FR-17, Rule-03, BDD-06/08/09, G1/G2 |
+| 3 / NFR-03 | Reproducibility | Two runs using identical normalized map data and settings must produce identical yearly building identities, locations and density values (excluding diagnostic timing). Verify by deep equality. | FR-12, US-05, BDD-02; Project 1 SRS section 10.1, G2 |
+| 4 / NFR-04 | Resource bounds | The prototype accepts at most a 2 km by 2 km area, 2,000 existing buildings, 5,000 total imported features and a 50-year forward horizon. Inputs exceeding limits are rejected before scenario generation; no run may create more than 10,000 simulated buildings. Verify at and beyond each boundary. | US-01/03/05, FR-11/12, Rule-02, Description scope limits, G1/G2 |
+| 5 / NFR-05 | Usability and transparency | Every OSM-based scene must show readable attribution; every simulated results view must show a scenario disclaimer and an existing/simulated legend with text labels, not color alone. Verify on starting-city and results views at a 1280 x 800 viewport. | US-09/10, FR-14, BDD-04/05, G4 |
+| 6 / NFR-06 | Responsiveness | On a documented reference desktop browser with WebGL support, a local reference dataset of up to 500 buildings and a 20-year scenario at 2% annual growth should complete within 5 seconds, and each timeline selection should update the displayed year within 1 second, measured over five runs after asset loading. All five runs must meet the targets. External download time is excluded. | US-05/06/07, Rule-04, BDD-02/03/10, G2/G3 |
+| 7 / NFR-07 | Maintainability and testability | Map import and simulation modules must be testable with local fixtures without a live map service, rendering engine, browser DOM, or paid API. Verify automated unit tests run with network access disabled; dependency review must confirm neither module imports UI or viewer code. | FR-11/12/16/17, BDD-01/02/06, Project 1 SRS sections 8–10, G1/G2 |
 
-These are unresolved decisions rather than requirements invented during conversion.
+Refinement: integrity and recoverability take priority over visual polish and speed. Resource and performance targets are limited to a classroom prototype, not citywide capacity guarantees. The architecture establishes a concrete implementation strategy and records decisions that are not mandated by Project 1.
