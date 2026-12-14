@@ -1,0 +1,31 @@
+Recorded excerpt of actual npm test run, Node v22.16.0.
+The lines below are selected from the TAP output (timings and stack traces omitted).
+
+not ok 1 - T01 BDD-01 import and estimated heights
+not ok 2 - T02 BDD-02 yearly demand and density
+not ok 3 - T03 BDD-02 publish only completed scenario
+not ok 4 - T04 BDD-03/10 select year without reload or rerun
+not ok 5 - T05 BDD-04/10 comparison reuses snapshot
+not ok 6 - T06 BDD-07 / extra invalid settings and control
+not ok 7 - T07 BDD-07 / extra invalid settings and control
+not ok 8 - T08 BDD-07 / extra invalid settings and control
+not ok 9 - T09 BDD-07 / extra invalid settings and control
+not ok 10 - T10 BDD-07 / extra invalid settings and control
+not ok 11 - T11 BDD-07 / extra invalid settings and control
+not ok 12 - T12 BDD-07 / extra invalid settings and control
+not ok 13 - T13 BDD-07 / extra invalid settings and control
+not ok 14 - T14 BDD-06/08 import failure then retry
+not ok 15 - T15 BDD-06/09 run failure then retry
+not ok 16 - T16 extra NFR-03 deterministic results and stable IDs
+not ok 17 - T17 extra NFR-04 outside area and control
+not ok 18 - T18 extra Rule-04 unavailable year and control
+not ok 19 - T19 extra Rule-02 invalid state and control
+not ok 20 - T20 extra concurrency busy and control
+# tests 20
+# pass 0
+# fail 20
+# cancelled 0
+# skipped 0
+# todo 0
+
+Failure classification: T01–T16 and T18–T20 failed on the assertion "expected success, got not_implemented"; T17 failed on expected error code invalid_dataset versus not_implemented. All 20 reported ERR_ASSERTION. All JS syntax checks passed. No missing imports or test discovery failures. The HTTP static entry point returned 200 under a local Python static server; Vite startup and browser rendering were not verified. Business logic remains deliberately absent.
